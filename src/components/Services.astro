@@ -1,0 +1,56 @@
+---
+const offers = [
+  {
+    focus: '厘清方向',
+    name: 'GTM 诊断与策略咨询',
+    fit: '有一个增长问题需要做判断',
+    description: '结合产品阶段、目标用户和现有数据，判断瓶颈在获客、激活还是付费。你会拿到一页诊断建议，明确下一步先验证什么、预算优先花在哪里。',
+  },
+  {
+    focus: '推进专项',
+    name: '阶段性 GTM 项目',
+    fit: '有明确的发布节点或验证目标',
+    description: '围绕产品发布、首轮渠道测试或新市场拓展，和团队一起确定目标人群、渠道顺序与执行分工，准备好第一轮实验。',
+  },
+  {
+    focus: '持续陪跑',
+    name: '长期 GTM 合作伙伴',
+    fit: '团队有人执行，需要持续复盘',
+    description: '一起拆解增长目标，每周复盘渠道表现和用户反馈，决定哪些实验继续、调整或暂停，并把重复工作整理成团队可复用的 AI 工作流。',
+  },
+  {
+    focus: '对接资源',
+    name: '生态资源整合',
+    fit: '方向已明确，需要合适的执行伙伴',
+    description: '根据项目目标、预算和市场，协助筛选专业服务商、创作者、人才或海外本地伙伴，明确合作范围，并协调各方围绕同一目标交付。',
+  },
+];
+---
+<section id="engagement">
+  <div class="wrap">
+    <span class="kicker">06 / SERVICES</span>
+    <h2>增长服务与合作方式</h2>
+    <div class="offers">
+      {offers.map(offer => (
+        <article>
+          <span class="focus">{offer.focus}</span>
+          <h3>{offer.name}</h3>
+          <strong>{offer.fit}</strong>
+          <p>{offer.description}</p>
+        </article>
+      ))}
+    </div>
+    <a class="consult" href="#contact">咨询合作</a>
+  </div>
+</section>
+<style>
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0}
+.offers article{padding:22px 18px;border:1px solid var(--border);border-radius:14px;background:#fff}
+.focus{color:var(--accent);font-size:14px;font-weight:650}
+.offers h3{font-size:clamp(18px,1.6vw,23px);line-height:1.4;margin:12px 0 18px}
+.offers strong{display:block;font-size:15px;line-height:1.55;color:#4e4159;padding-top:12px;border-top:1px solid var(--border)}
+.offers p{font-size:15px;line-height:1.75;margin:10px 0 0}
+.consult{display:inline-block;padding:11px 30px;color:white;background:#38293f;border-radius:30px;font-weight:650}
+@media(max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.offers{grid-template-columns:1fr}.offers article{padding:20px}}
+</style>

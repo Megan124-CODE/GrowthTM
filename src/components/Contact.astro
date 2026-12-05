@@ -1,0 +1,22 @@
+---
+const wechatQr = import.meta.env.PUBLIC_WECHAT_QR_URL;
+---
+<section id="contact">
+ <div class="wrap">
+  <span class="kicker">
+   CONTACT
+  </span>
+  <h2>
+   聊聊你的增长问题。
+  </h2>
+  <div class="actions">
+   <button id="wechat">
+    加微信
+   </button>
+  </div>
+  {wechatQr && <img class="wechat-qr" src={wechatQr} alt="Megan 的个人微信二维码" />}
+  <p aria-live="polite" class="status">
+  </p>
+ </div>
+</section>
+

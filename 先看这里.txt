@@ -1,0 +1,2 @@
+完整解压后，在本文件所在目录打开终端。安装 Node.js 24 后运行 node preview.cjs，在浏览器打开终端显示的网址。无需 npm install。保持终端开启，按 Ctrl+C 结束。修改源码请参阅 README.md。
+如已有 Python 3，也可运行 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist，然后访问 http://127.0.0.1:8000/

@@ -1,0 +1,38 @@
+---
+import Navigation from "../components/Navigation.astro";
+import Hero from "../components/Hero.astro";
+import Story from "../components/Story.astro";
+import Problems from "../components/Problems.astro";
+import Position from "../components/Position.astro";
+import Stages from "../components/Stages.astro";
+import Founders from "../components/Founders.astro";
+import Reports from "../components/Reports.astro";
+import Services from "../components/Services.astro";
+import Faq from "../components/Faq.astro";
+import Contact from "../components/Contact.astro";
+import ReportDialog from "../components/ReportDialog.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/site.css";
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>GrowthTM · 早期出海产品的增长伙伴</title><meta name="description" content="面向独立开发者与早期 AI、SaaS 团队的增长诊断、启动冲刺与持续陪跑。" /></head>
+  <body>
+    <Navigation />
+    <main id="top">
+      <Hero />
+      <Story />
+      <Problems />
+      <Position />
+      <Stages />
+      <Founders />
+      <Reports />
+      <ReportDialog />
+      <Services />
+      <Faq />
+      <Contact />
+    </main>
+    <Footer />
+    <script>import "../scripts/site.js";</script>
+  </body>
+</html>

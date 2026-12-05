@@ -1,0 +1,67 @@
+---
+const founders = [
+  {
+    name: 'Megan', role: 'Founder', image: 'megan',
+    identity: 'GTMates 社区发起人',
+    focus: '全球产品增长与平台商业化',
+    statement: '把产品、用户、渠道和商业结果连接起来。',
+    experience: '曾在头部互联网平台为应用开发者制定商业化策略。负责专业软件海外增长时，从用户的工作场景重新提炼卖点，再通过搜索广告与海外创作者验证。项目连续三个月的用户付费收入高于广告支出。',
+    facts: [
+      ['海外软件日活', '约 200 → 800', '约六个月内的项目变化'],
+      ['平台商业化', '100+ 款应用', '累计服务的应用数量'],
+      ['年度管理广告预算', '3 亿+ 元', '人民币'],
+      ['AI 原生产品咨询', '20+ 个项目', '参与定位、渠道与预算决策'],
+    ],
+    note: '海外创作者合作累计获得近百万次播放，带来约 200 名新增用户。',
+  },
+  {
+    name: 'Tiny', role: 'Co-founder', image: 'tiny',
+    identity: '连续创业者 · 五年增长营销实践',
+    focus: 'AI 产品冷启动与规模化增长',
+    statement: '从商业与产品定位，打通到渠道、内容与生态。',
+    experience: '主导 AI 建站产品冷启动，搭建联盟营销体系；为算力服务平台从零建立线上获客渠道。目前参与打造面向 AI 软件团队的主动式营销智能体 Tomako，将增长实践做成产品。',
+    facts: [
+      ['Product Hunt 发布', '日／周／月榜首', 'AI 建站产品获金猫奖'],
+      ['海外社媒流量', '百万级', '为 AI 定制电商平台搭建百人内容矩阵'],
+      ['国内渠道用户增长', '近百万', '专业设计工具项目'],
+      ['AI 图像应用规模', '千万美元 ARR', '参与该产品的规模化增长'],
+    ],
+    note: '在 X 公开分享海外社媒、冷启动渠道和 AI 搜索优化经验，三篇长文累计阅读超过 12 万。',
+  },
+];
+---
+<section class="soft" id="proof">
+  <div class="wrap">
+    <span class="kicker">05 / FOUNDERS</span>
+    <h2>主理团队</h2>
+    <div class="profiles">
+      {founders.map(member => (
+        <article class="profile">
+          <header>
+            <img src={`team/${member.image}.webp`} alt={member.name} loading="lazy" />
+            <div><small>{member.role}</small><h3>{member.name}</h3><span>{member.identity}</span></div>
+          </header>
+          <div class="bio"><h4>{member.focus}</h4><p class="statement">{member.statement}</p><p>{member.experience}</p></div>
+          <dl>{member.facts.map(([label,value,context]) => <div><dt>{label}</dt><dd><b>{value}</b><span>{context}</span></dd></div>)}</dl>
+          <p class="note">{member.note}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+.profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.profile{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:20px;padding:clamp(20px,2.5vw,34px);border:1px solid #ddd5e1;border-radius:16px;background:#fdfcfd;min-width:0}
+.profile header{display:flex;align-items:center;gap:18px}
+.profile img{width:84px;height:104px;object-fit:cover;object-position:center top;border-radius:8px;background:#ece7ef}
+.profile h3{font-size:clamp(30px,3vw,43px);line-height:1.1;margin:3px 0 7px}
+.profile small,.profile header span,.profile dt,.profile dd span,.note{font-size:14px;color:#62596a}
+.profile h4{font-size:20px;margin:0}.profile p{line-height:1.7}
+.profile .statement{border-left:3px solid #a992b7;padding-left:12px;color:#533e60;font-weight:600;margin:12px 0}
+.profile dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.profile dl div{border-top:1px solid #ddd5e1;padding-top:12px}
+.profile dt{border:0;padding:0;font-weight:500}.profile dd{margin:2px 0 0}
+.profile dd b,.profile dd span{display:block}.profile dd b{font-size:clamp(18px,1.6vw,24px);line-height:1.5;color:#342a3a}
+.profile .note{margin:0;border-top:1px solid #e6e0e9;padding-top:12px}
+@media(max-width:830px){.profiles{grid-template-columns:1fr}.profile{grid-row:auto;grid-template-rows:auto}}
+</style>
